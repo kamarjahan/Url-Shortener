@@ -16,7 +16,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   </script>
   <meta name="google-adsense-account" content="ca-pub-8673570286288888">
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Jachu | Free URL shortener with API</title>
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,8 +24,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   
   <link rel="stylesheet" href="/file/styles.css" />
+  <link rel="stylesheet" href="/file/home.css">
   <link rel="manifest" href="/manifest.json">
-  <meta name="theme-color" content="#020617">
+  <meta name="theme-color" content="#0d0b16">
 
   <script src="https://www.google.com/recaptcha/api.js" async defer></script>
 </head>
@@ -35,20 +36,22 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 
-  <div id="authButtons">
-    <div id="userIdDisplay" style="color: #94a3b8; font-size: 0.9rem; margin-right: 8px;"></div>
-    <a href="/my-links.html" class="button" style="background: rgba(99, 102, 241, 0.1); color: #818cf8; border: 1px solid rgba(99, 102, 241, 0.3); display: none;" id="myLinksBtn">My Links</a>
-    <a href="/download.html" class="button" style="background: transparent; border: none; box-shadow: none; color: #a5b4fc;">📲 App</a>
-    <a href="/api/dashboard.html" class="button" style="background: transparent; border: none; box-shadow: none; color: #a5b4fc;">Developers</a>
-    <a href="/donate.html" class="button" style="background: transparent; border: none; box-shadow: none; color: #a5b4fc;">Donate</a>
-    <button class="button" onclick="toggleAuthModal()" id="loginBtnTop">Login</button>
-    <button class="button" onclick="signOut()" id="signoutBtnTop" style="display: none;">Sign Out</button>
-  </div>
-
-  <button class="hamburger-menu" onclick="toggleSidebar()">
+  <header>
+    <a class="brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7 M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>Jachu</a>
+    <nav id="authButtons" aria-label="Main">
+      <span id="userIdDisplay"></span>
+      <a href="/my-links.html" id="myLinksBtn" style="display:none">My Links</a>
+      <a href="/download.html">Get the app</a>
+      <a href="/api/dashboard.html">Developers</a>
+      <a href="/donate.html">Donate</a>
+      <button onclick="toggleAuthModal()" id="loginBtnTop">Log in</button>
+      <button onclick="signOut()" id="signoutBtnTop" style="display:none">Sign out</button>
+    </nav>
+    <button aria-label="Open menu" class="hamburger-menu" onclick="toggleSidebar()">
     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
   </button>
   
+  </header>
   <div id="overlay" onclick="closeSidebar()"></div>
 
   <div id="sidebar" class="sidebar">
@@ -75,45 +78,46 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
   </div>
 
-  <div class="main-container">
-    <h1 class="title">Shorten Your Links</h1>
-
-    <div class="shortener-box">
-      <div class="input-group">
-        <input type="url" id="longUrl" placeholder="Paste your long URL here..." class="input" autocomplete="off" />
+  <main>
+    <img class="orbit" src="/file/orbit.svg" alt="" width="380" height="176">
+    <h1>Short links, <em>big impact.</em></h1>
+    <p>Turn long URLs into short, shareable links. Free, no sign-up required.</p>
+    <form id="creator">
+      <div class="destination">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7 M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>
+        <input id="longUrl" type="text" inputmode="url" autocomplete="url" required
+               aria-label="Destination URL" placeholder="Paste your long URL here">
+        <button>Shorten link <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
       </div>
-      <div class="input-group">
-        <input type="text" id="customAlias" placeholder="Custom alias (optional)" class="input" autocomplete="off" />
+      <div class="options">
+        <details>
+          <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l5-1 12-12-4-4L5 15z M14 6l4 4"/></svg>Custom alias <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <label>jachu.in/<input id="customAlias" placeholder="your-alias" aria-label="Custom alias" autocomplete="off" pattern="\s*[A-Za-z0-9_\-]*\s*" title="Use letters, numbers, underscores and hyphens"></label>
+        </details>
+        <details>
+          <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10h14v11H5z M8 10V7a4 4 0 0 1 8 0v3 M12 14v3"/></svg>Password <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <input class="input" type="password" id="linkPassword" autocomplete="new-password" aria-label="Link password" placeholder="Set a password">
+        </details>
+        <details>
+          <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M12 6v6l4 2"/></svg>Expiry <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <select aria-label="Expiration" id="expiry" class="input">
+            <option value="none">No Expiration</option>
+            <option value="1h">Expire in 1 Hour</option>
+            <option value="1d">Expire in 1 Day</option>
+            <option value="7d">Expire in 7 Days</option>
+            <option value="custom">Custom Date...</option>
+          </select>
+          <input type="datetime-local" aria-label="Expiration date and time" id="customExpiry" class="input" style="display: none; margin-top: 10px;" />
+        </details>
       </div>
-      <div class="input-group">
-        <input type="password" id="linkPassword" placeholder="Set a password (optional)" class="input" autocomplete="new-password" />
-      </div>
-      <div class="input-group">
-        <select id="expiry" class="input" onchange="handleExpiryChange()">
-          <option value="none">No Expiration</option>
-          <option value="1h">Expire in 1 Hour</option>
-          <option value="1d">Expire in 1 Day</option>
-          <option value="7d">Expire in 7 Days</option>
-          <option value="custom">Custom Date...</option>
-        </select>
-        <input type="datetime-local" id="customExpiry" class="input" style="display: none; margin-top: 10px;" />
-      </div>
-
-      <button onclick="shorten()" class="button">Create Short Link ✨</button>
-    </div>
-
-    <div id="result" class="result-box"></div>
-  </div>
-
-  <footer style="margin-top: 80px; padding: 20px; text-align: center; color: var(--text-muted); font-size: 0.9rem;">
-     <p>
-         <a href="/legal.html" style="color: inherit; margin: 0 10px;">Privacy Policy</a> • 
-         <a href="/legal.html" style="color: inherit; margin: 0 10px;">Terms</a> • 
-         <a href="/api/dashboard.html" style="color: inherit; margin: 0 10px;">API</a> • 
-         <a href="/donate.html" style="color: inherit; margin: 0 10px;">Donate</a> •
-         <a href="#" onclick="toggleTicketModal(event)" style="color: inherit; margin: 0 10px;">Raise a Ticket</a>
-     </p>
-     <p>&copy; 2026 Jachu. All rights reserved.</p>
+    </form>
+    <div id="result" class="result-box" role="status" tabindex="-1"></div>
+  </main>
+  <footer>
+    <span>&copy; 2026 Jachu</span>
+    <a href="/legal.html">Privacy &amp; Terms</a>
+    <a href="/api/dashboard.html">API</a>
+    <a href="#" onclick="toggleTicketModal(event)">Support</a>
   </footer>
 
   <div id="authModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.8); backdrop-filter: blur(5px); z-index:9999; justify-content:center; align-items:center;">
@@ -146,6 +150,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-database-compat.js"></script>
   <script src="/file/script.js"></script>
+  <script src="/file/home.js"></script>
   
   <script>
     function toggleSidebar() {
